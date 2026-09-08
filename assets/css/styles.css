@@ -1,0 +1,349 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primaria: #4f46ef;
+    --secundaria: #7c3aed;
+    --escuro: #0f172a;
+    --maisEscuro: #0a0f1c;
+    --claro: #e2e8f0;
+    --vidro: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    background-color: var(--escuro);
+    color: var(--claro);
+}
+
+.nav-menu {
+    position: fixed;
+    top: 0;
+    background: rgba(15, 23, 42, 0.8);
+    width: 100%;
+    padding: 1.5rem;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 3rem;
+    justify-content: center;
+}
+
+.menu-link {
+    text-decoration: none;
+    color: var(--claro);
+    font-weight: 500;
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.menu-link::after {
+    content: '';
+    height: 2px;
+    width: 0;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, var(--primaria), var(--secundaria));
+    transition: width 0.5s ease;
+}
+
+.menu-link:hover::after {
+    width: 100%;
+}
+
+/* Botão do hambúrguer (escondido no PC) */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #fff;
+    border-radius: 3px;
+}
+
+.jp-header {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.jp-perfil-photo {
+    width: 250px;
+    height: 250px;
+    box-shadow: 0 0 20px rgba(79, 70, 229, 0.3);
+    border-radius: 50%;
+    border: 4x solid var(--vidro);
+    animation: foto 5s ease-in-out infinite;
+}
+
+h1 {
+    font-size: 3.5rem;
+    color: var(--primaria);
+    font-weight: bold;
+    margin: 20px;
+}
+
+.jp-header p {
+    font-size: 1.5rem;
+    color: var(--claro);
+}
+
+.jp-about {
+    padding: 6rem 2rem;
+    margin-top: -290px;
+}
+
+.jp-about h2 {
+    font-size: 3rem;
+    color: var(--claro);
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.jp-about-box {
+    padding: 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    border-radius: 16px;
+    border: 1px solid var(--vidro);
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.jp-about-hero {
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.jp-project {
+    padding: 6rem 2rem;
+}
+
+.jp-project h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+.jp-project-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.jp-project-card {
+    border-radius: 16px;
+    border: 1px solid var(--vidro);
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+    transition: all 0.5s ease;
+    cursor: pointer;
+}
+
+.jp-project-card:hover {
+    box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+    transform: translateY(-10px) scale(1.03);
+}
+
+.jp-project-image {
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.jp-project-text {
+    padding: 1.5rem;
+}
+
+.jp-project-info {
+    color: rgba(226, green, blue, alpha);
+    line-height: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.jp-project-para {
+    margin-bottom: 5px;
+}
+
+.jp-contact {
+    margin-bottom: 3rem;
+}
+
+.jp-contact h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.jp-contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    border-radius: 16px;
+    border: 1px solid var(--vidro);
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+}
+
+.jp-input-form {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    color: var(--claro);
+    border: 1px solid var(--vidro);
+    outline: none;
+}
+
+.jp-input-form:focus {
+    border-color: var(--secundaria);
+    box-shadow: 0 0 10px rgba(79, 70, 229, 0.3);
+}
+
+.jp-form-group {
+    margin-bottom: 1.5rem;
+}
+
+.jp-contact button,
+.jp-project-card button {
+    color: var(--claro);
+    background: linear-gradient(45deg, var(--primaria), var(--secundaria));
+    cursor: pointer;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    width: 100%;
+    transition: all 0.5 ease;
+}
+
+.jp-contact:hover button {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(79, 70, 229, 0.4);
+}
+
+.jp-button {
+    width: 50% !important;
+    border: 10px !important;
+    margin: 0 0 1.5rem 1.5rem;
+}
+
+.jp-button a {
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+}
+
+.particulas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.5;
+    background:
+        radial-gradient(circle at 10% 20%, var(--primaria) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, var(--primaria) 0%, transparent 20%),
+        var(--maisEscuro);
+    ;
+}
+
+@keyframes foto {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+
+
+/* Responsivo para celular */
+@media (max-width: 768px) {
+
+    .menu-toggle {
+        display: flex;
+        /* Mostra o botão no celular */
+    }
+
+    /* Transforma a lista em um menu vertical escondido */
+    .nav-list {
+        display: none;
+        flex-direction: column;
+        background: rgba(15, 23, 42, 0.8);
+        position: absolute;
+        top: 60px;
+        /* Ajusta conforme a altura do seu header */
+        left: 0;
+        width: 100%;
+        gap: 0;
+    }
+
+    .nav-list li {
+        text-align: center;
+        gap: 1.3rem;
+    }
+
+    .nav-list li a {
+        padding: 1rem;
+        border-radius: 0;
+    }
+
+    /* Mostra o menu quando ativo via JavaScript */
+    .nav-list.ativo {
+        display: flex;
+    }
+
+    /* Animação do botão para transformar em "X" */
+    .menu-toggle.ativo span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .menu-toggle.ativo span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.ativo span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        color: var(--primaria);
+        font-weight: bold;
+        margin: 20px;
+        text-align: center;
+    }
+}

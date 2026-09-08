@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Responsivo Completo</title>
+    <style>
+        /* Estilos globais */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #333;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        /* --- VERSÃO COMPUTADOR (Padrão) --- */
+        
+        /* Botão hambúrguer fica escondido no computador */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: #fff;
+            transition: 0.3s;
+        }
+
+        /* Lista de links na horizontal para PC */
+        .nav-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex; /* Alinha os itens lado a lado */
+            gap: 20px;
+        }
+
+        .nav-list li a {
+            color: #fff;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            display: block;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .nav-list li a:hover {
+            background-color: #555;
+        }
+
+
+        /* --- VERSÃO CELULAR (Telas de até 768px) --- */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem;
+            }
+
+            /* Mostra o botão hambúrguer no celular */
+            .menu-toggle {
+                display: flex;
+            }
+
+            /* Transforma a lista em um menu vertical escondido */
+            .nav-list {
+                display: none; 
+                flex-direction: column;
+                background-color: #444;
+                position: absolute;
+                top: 60px; /* Ajusta conforme a altura do seu header */
+                left: 0;
+                width: 100%;
+                gap: 0;
+            }
+
+            .nav-list li {
+                text-align: center;
+                border-bottom: 1px solid #555;
+            }
+
+            .nav-list li a {
+                padding: 1rem;
+                border-radius: 0;
+            }
+
+            /* Mostra o menu quando ativo via JavaScript */
+            .nav-list.ativo {
+                display: flex;
+            }
+
+            /* Animação das linhas do hambúrguer virando "X" */
+            .menu-toggle.ativo span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .menu-toggle.ativo span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.ativo span:nth-child(3) {
+                transform: rotate(-45deg) translate(6px, -6px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Meu Site</h1>
+        
+        <!-- Botão Hambúrguer (Aparece só no celular) -->
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Navegação (Adaptável para PC e Celular) -->
+        <nav>
+            <ul class="nav-list" id="nav-list">
+                <li><a href="#">Início</a></li>
+                <li><a href="#">Sobre</a></li>
+                <li><a href="#">Serviços</a></li>
+                <li><a href="#">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <script>
+        const btnToggle = document.getElementById('menu-toggle');
+        const navList = document.getElementById('nav-list');
+
+        // Ativa/desativa o menu ao clicar (apenas no celular)
+        btnToggle.addEventListener('click', () => {
+            navList.classList.toggle('ativo');
+            btnToggle.classList.toggle('ativo');
+        });
+    </script>
+
+</body>
+</html>
