@@ -304,11 +304,11 @@ h1 {
         flex-direction: column;
         background: rgba(15, 23, 42, 0.8);
         position: absolute;
-        top: 60px;
+        top: 49px;
         /* Ajusta conforme a altura do seu header */
         left: 0;
         width: 100%;
-        gap: 0;
+        gap: 1;
     }
 
     .nav-list li {
