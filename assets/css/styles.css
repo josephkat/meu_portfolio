@@ -29,6 +29,7 @@ body {
     background: rgba(15, 23, 42, 0.8);
     width: 100%;
     padding: 1.5rem;
+    z-index: 1000;
 }
 
 .nav-list {
@@ -36,6 +37,27 @@ body {
     list-style: none;
     gap: 3rem;
     justify-content: center;
+}
+
+.language-toggle {
+    position: absolute;
+    top: 1.05rem;
+    right: 1.5rem;
+    min-width: 48px;
+    height: 38px;
+    border: 1px solid var(--vidro);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--claro);
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.language-toggle:hover {
+    background: linear-gradient(45deg, var(--primaria), var(--secundaria));
+    transform: translateY(-2px);
 }
 
 .menu-link {
@@ -296,6 +318,11 @@ h1 {
     .menu-toggle {
         display: flex;
         /* Mostra o botão no celular */
+    }
+
+    .language-toggle {
+        right: 4.5rem;
+        top: 1.25rem;
     }
 
     /* Transforma a lista em um menu vertical escondido */
